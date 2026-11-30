@@ -31,7 +31,7 @@ the read-summary button. Record another entry to see totals update.
 ## Docker Compose
 
 ```sh
-docker compose up --build
+docker compose -f docker-compose.yml up --build
 ```
 
 Open http://localhost:8765. No environment variables or secret keys are needed.
