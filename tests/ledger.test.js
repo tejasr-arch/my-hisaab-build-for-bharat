@@ -1,0 +1,16 @@
+'use strict';
+const {test}=require('node:test');const assert=require('node:assert/strict');const H=require('../app/ledger.js');
+test('English speech extracts both amounts',()=>{const x=H.parseSpeech('Today I earned 500 rupees and received 200 rupees.');assert.equal(x.earned,'500');assert.equal(x.received,'200');});
+test('Hindi digits and half day preserve agreed amount',()=>{const x=H.parseSpeech('आज आधा दिन काम किया। ४०० रुपये कमाए और २०० रुपये मिले।');assert.equal(x.earned,'400');assert.equal(x.received,'200');assert.equal(x.day,'half');});
+test('English and Hindi number words',()=>{assert.equal(H.parseSpeech('earned five hundred received two hundred').earned,'500');assert.equal(H.parseSpeech('पांच सौ रुपये कमाए दो सौ रुपये मिले').received,'200');});
+test('Common Hindi spelling and Roman Hinglish',()=>{for(const s of ['आज 500 रूपये कमाये और 200 रूपये मिले','aaj 500 rupaye kamaye aur 200 rupaye mile']){const x=H.parseSpeech(s);assert.equal(x.earned,'500');assert.equal(x.received,'200');}});
+test('Money paid out is not assumed to be received',()=>{assert.equal(H.parseSpeech('earned 500 and I paid 200').received,'');});
+test('User purchase utterance is not mislabelled as wages',()=>{const x=H.parseSpeech('अरे आज मैं 400 खरीदा');assert.equal(x.earned,'');assert.equal(x.received,'');assert.ok(x.warnings.some(s=>s.includes('purchase/expense')));});
+test('Ambiguous daily rate is never converted to earnings',()=>{const x=H.parseSpeech('half day rate 400 received 200');assert.equal(x.earned,'');assert.ok(x.warnings.some(s=>s.includes('rate')));});
+test('Missing amount stays missing',()=>{assert.equal(H.parseSpeech('Today I worked and received some money').received,'');});
+test('Unsupported fractional number words require exact confirmation',()=>{const x=H.parseSpeech('ढाई सौ रुपये कमाए और दो सौ रुपये मिले');assert.equal(x.earned,'');assert.equal(x.received,'');assert.ok(x.warnings.some(s=>s.includes('clarification')));});
+test('Integer paise preserves decimal arithmetic',()=>{assert.equal(H.moneyToPaise('0.10')+H.moneyToPaise('0.20'),30);assert.equal(H.moneyToPaise('500.05'),50005);});
+test('Invalid, negative and excessive amounts rejected',()=>{for(const s of ['','-1','1.999','NaN','Infinity','1e3','1000001'])assert.throws(()=>H.moneyToPaise(s));});
+test('Validation rejects bad date and missing payment',()=>{assert.throws(()=>H.validateEntry({date:'2026-02-30',day:'full',earned:'500',received:'0'}));assert.throws(()=>H.validateEntry({date:'2026-11-30',day:'full',earned:'500',received:''}));});
+test('Duplicate confirmation blocked',()=>{const e={id:'same',date:'2026-11-30',earnedPaise:50000,receivedPaise:20000};const list=H.appendEntry([],e);assert.throws(()=>H.appendEntry(list,e));assert.equal(list.length,1);});
+test('Summary period and negative balances are exact',()=>{const es=[{date:'2026-11-30',earnedPaise:40000,receivedPaise:20000},{date:'2026-11-29',earnedPaise:50000,receivedPaise:100000}];assert.deepEqual(H.summarize(es,'2026-11-30','2026-11-30'),{count:1,earnedPaise:40000,receivedPaise:20000,balancePaise:20000});assert.equal(H.summarize(es).balancePaise,-30000);});

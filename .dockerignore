@@ -1,0 +1,8 @@
+.git
+.env*
+.worker-control
+research
+reference
+__pycache__
+node_modules
+.venv

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>My Hisaab · Your work, your record</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><a class="brand" href="#"><span class="brand-icon">ह</span><span>My Hisaab<small>मेरा काम, मेरा हिसाब</small></span></a><span class="prototype">WORKING PROTOTYPE · PERSONAL RECORD</span></header>
+<main>
+<section class="intro"><div><p class="eyebrow">YOUR WORK. YOUR WORDS.</p><h1>A day’s work.<br>A clearer हिसाब.</h1><p>Speak what you earned and received. Check it once.<br>Keep a record that belongs to you.</p></div><div class="privacy-badge"><span>✓</span> No account. No API keys.<br><small>Records stay in this browser.</small></div></section>
+<div class="workspace">
+<section class="card capture"><div class="section-title"><span class="step">1</span><h2>Tell us about your day <small>आज का काम बताएं</small></h2></div>
+<label for="language">Speech language / बोलने की भाषा</label><select id="language"><option value="hi-IN">हिन्दी · Hindi</option><option value="en-IN">English · India</option></select>
+<button id="mic" class="mic" type="button"><span aria-hidden="true">🎙</span><strong>Tap to speak / बोलें</strong><small>“आज 500 रुपये कमाए, 200 रुपये मिले”</small></button>
+<p id="speech-status" role="status" aria-live="polite">Use Chrome on localhost. Allow the microphone when asked.</p>
+<label for="transcript">Your words / आपने क्या कहा <span class="muted">Editable</span></label><textarea id="transcript" rows="3" placeholder="Today I earned 500 rupees and received 200 rupees."></textarea>
+<div class="row"><button id="extract" class="primary" type="button">Review entry / जांचें</button><button id="example" class="secondary" type="button">Try example</button></div>
+<p class="fine">Speech may be processed by your browser’s recognition provider and needs internet. This app does not store raw audio. Never speak passwords or account numbers.</p>
+</section>
+<aside class="card summary"><div class="section-title"><span class="step">2</span><h2>Your summary <small>आपका हिसाब</small></h2></div>
+<label for="period">Show records</label><select id="period"><option value="week">This week · इस सप्ताह</option><option value="all">All records · सभी</option><option value="today">Today · आज</option></select>
+<div class="balance"><p>Estimated remaining balance</p><strong id="balance">₹0</strong><span>आपके पक्के रिकॉर्ड के आधार पर</span></div>
+<div class="totals"><div><span>Recorded earnings</span><strong id="earned-total">₹0</strong></div><div><span>Money received</span><strong id="received-total">₹0</strong></div></div>
+<p id="summary-count" class="muted">No confirmed entries yet</p>
+<button id="ask" class="secondary wide" type="button">🎙 Ask for my summary / हिसाब पूछें</button><button id="read-summary" class="text-button" type="button">Read summary aloud / सुनें</button>
+<p class="fine">An estimate from your confirmed entries, not a verified wage entitlement. Negative means recorded receipts exceed earnings. Missing records change the result.</p>
+</aside>
+</div>
+<section id="draft" class="card draft" hidden><div class="section-title"><span class="step">✓</span><h2>Check before saving <small>सहेजने से पहले जांचें</small></h2></div>
+<div id="warnings" class="notice" role="status"></div>
+<form id="entry-form"><div class="fields"><label>Date / तारीख<input id="entry-date" type="date" required></label><label>Site nickname / काम की जगह<input id="site" maxlength="80" placeholder="e.g. New site"></label><label>Work / काम<select id="day"><option value="full">Full day / पूरा दिन</option><option value="half">Half day / आधा दिन</option><option value="other">Other / अन्य</option></select></label><label>Earned for this entry (₹)<input id="earned" type="number" min="0" max="1000000" step="0.01" required placeholder="Confirm amount"></label><label>Received for this entry (₹)<input id="received" type="number" min="0" max="1000000" step="0.01" required placeholder="0 if none"></label></div>
+<p class="fine">Amounts are for this entry, not a daily rate. A half-day label does not automatically halve the amount.</p><label class="consent"><input id="confirmed" type="checkbox" required> I checked the date, amounts and payment allocation. / मैंने जांच लिया है।</label><div class="row"><button class="primary" id="save" type="submit">Confirm & save / सहेजें</button><button id="cancel" class="secondary" type="button">Cancel</button></div></form><p id="form-error" class="error" role="alert"></p></section>
+<section class="card records"><div class="records-title"><div><p class="eyebrow">YOUR OWN RECORD</p><h2>Confirmed entries <small>सहेजे गए रिकॉर्ड</small></h2></div><button id="export" class="secondary" type="button">Download backup</button></div><div id="entries"><p class="empty">Your first confirmed entry will appear here. Nothing is saved until you confirm.</p></div><p id="storage-error" class="error" role="alert"></p><button id="clear" class="text-button danger" type="button">Delete my local records</button></section>
+<p id="toast" class="toast" role="status" aria-live="polite" hidden></p>
+<footer>My Hisaab · Built for Bharat · Prototype, not legal proof or a payment guarantee.</footer>
+</main><script src="ledger.js"></script><script src="app.js"></script></body></html>
